@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-CO"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiro Studio — Diseño y desarrollo web en Medellín</title>
+<meta name="description" content="Páginas web para negocios, tiendas virtuales y sitios corporativos. Explora ejemplos y prepara tu cotización con Hiro Studio.">
+<link rel="stylesheet" href="studio/site.css"><script defer src="studio/site.js"></script></head>
+<body id="inicio">
+<header><a class="logo" href="#inicio"><i></i>HIRO</a><nav><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a></nav><a class="pill" href="#contacto">Cotizar mi web ↗</a></header>
+<main><section class="hero"><img src="studio/hero.webp" alt="" fetchpriority="high"><div><small><b>✳</b> Diseño y desarrollo web</small>
+<h1>Tu negocio.<br>Tu <em>web.</em></h1><p>Diseñamos páginas que muestran lo que haces y les facilitan a tus clientes comprar, reservar o escribirte.</p>
+<a class="button" href="#proyectos">Explorar diseños <span>↓</span></a></div><aside>Medellín, CO <span>Estudio digital &nbsp; / &nbsp; 2026</span></aside></section>
+<section id="proyectos"><small>01 &nbsp; / &nbsp; Conceptos de diseño</small><h2>Así podría verse<br>tu marca<span>.</span></h2>{{cards}}</section>
+<section id="servicios"><small>02 &nbsp; / &nbsp; Servicios</small><h2>¿Qué necesitas<span>?</span></h2>
+<div class="grid"><div><h3>Landing page</h3><p>Para lanzar un producto o captar solicitudes desde una campaña. Incluye una página, formulario y enlace a WhatsApp.</p></div>
+<div><h3>Web corporativa</h3><p>Para presentar tu empresa. Organizamos tus servicios, casos de trabajo y canales de atención en secciones propias.</p></div>
+<div><h3>Tienda virtual</h3><p>Para vender en línea. Configuramos catálogo, carrito y opciones de pago según tu operación.</p></div></div></section>
+<section id="faq"><small>03 &nbsp; / &nbsp; Preguntas frecuentes</small><h2>Antes de empezar<span>.</span></h2>
+<details><summary>¿Cuánto cuesta una página?</summary><p>Depende del número de secciones, el contenido y las funciones que necesites. Cuéntanos tu idea para definir el alcance y el precio.</p></details>
+<details><summary>¿Cómo trabajamos?</summary><p>Primero acordamos objetivos y fechas. Revisas una propuesta visual y, después de aprobarla, desarrollamos el sitio y lo probamos en celular y computador antes de publicarlo.</p></details>
+<details><summary>¿Necesito tener dominio y alojamiento?</summary><p>Puedes usar los que ya tienes. Si empiezas de cero, te ayudamos a elegirlos y detallamos los costos de renovación en la propuesta.</p></details></section>
+<section id="contacto"><small>04 &nbsp; / &nbsp; Cotización</small><h2>Hablemos<span>.</span></h2>
+<form data-phone="{{phone}}" data-email="{{email}}">
+<label>¿Qué tipo de web buscas?<select name="service"><option>Landing page</option><option>Web corporativa</option><option>Tienda virtual</option><option>Necesito orientación</option></select></label>
+<label>Tu negocio<input name="brand" required maxlength="80" placeholder="Nombre de tu marca"></label>
+<label>¿Qué quieres que hagan tus clientes?<textarea name="goal" required maxlength="500" placeholder="Por ejemplo, reservar una cita desde el celular"></textarea></label>
+<button class="button">Preparar solicitud ↗</button><div id="result" hidden><textarea aria-label="Resumen de solicitud" readonly></textarea><a class="button" id="send" target="_blank" rel="noopener"></a><p role="status"></p></div></form></section></main>
+<footer><a class="logo" href="#inicio">HIRO</a><a href="#inicio">Volver arriba ↑</a></footer></body></html>
