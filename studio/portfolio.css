@@ -179,3 +179,18 @@ h1 em{font-size:1.04em;line-height:1.03;letter-spacing:-.07em;background-image:l
 }
 
 @media(forced-colors:active){h1 em{background:none;color:CanvasText}}
+
+/* Persistent cinematic scene */
+.art-slot{pointer-events:none;visibility:hidden}
+.world-art.art{position:fixed;inset:auto;left:var(--world-x,78vw);top:var(--world-y,50vh);width:var(--world-size,60vw);height:var(--world-size,60vw);min-height:0;aspect-ratio:1;margin:0;transform:translate(-50%,-50%) translateY(var(--lift,0px));opacity:var(--world-opacity,1);z-index:6;pointer-events:none;touch-action:pan-y;will-change:transform;isolation:isolate}
+.world-art.art.world-interactive{pointer-events:auto;z-index:3}
+.world-art.art canvas,.world-art.art .backup,.world-art.art .aura,.world-art.art .flare{position:absolute;inset:0;width:100%;height:100%;min-width:0;aspect-ratio:1;translate:none}
+.world-art:not(.world-interactive) .aura{opacity:.48}
+.world-art:not(.world-interactive) .flare{opacity:.55}
+.world-motion{position:fixed;right:clamp(.8rem,2vw,2rem);bottom:clamp(.8rem,2vw,2rem);z-index:7;padding:.65rem 1rem;border:1px solid #d8b3ff66;border-radius:2rem;background:#100819e8;color:#f0dfff;font:700 .78rem/1.4 "DM Sans",sans-serif;backdrop-filter:blur(10px)}
+.world-motion:hover{border-color:#ff3554}
+.hero .intro,.hero-foot{z-index:5}
+.world-art.world-interactive{z-index:2}
+.still .world-art:not(.world-interactive){opacity:0}
+@media(max-width:740px){.world-art.art{flex:none}.world-motion{font-size:.72rem;bottom:.65rem;right:.65rem}}
+@media(prefers-reduced-motion:reduce){.world-art:not(.world-interactive){opacity:0}}
