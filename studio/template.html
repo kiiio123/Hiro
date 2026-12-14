@@ -1,27 +1,190 @@
 <!doctype html>
-<html lang="es-CO"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hiro Studio — Diseño y desarrollo web en Medellín</title>
-<meta name="description" content="Páginas web para negocios, tiendas virtuales y sitios corporativos. Explora ejemplos y prepara tu cotización con Hiro Studio.">
-<link rel="stylesheet" href="studio/site.css"><script defer src="studio/site.js"></script></head>
-<body id="inicio">
-<header><a class="logo" href="#inicio"><i></i>HIRO</a><nav><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a></nav><a class="pill" href="#contacto">Cotizar mi web ↗</a></header>
-<main><section class="hero"><img src="studio/hero.webp" alt="" fetchpriority="high"><div><small><b>✳</b> Diseño y desarrollo web</small>
-<h1>Tu negocio.<br>Tu <em>web.</em></h1><p>Diseñamos páginas que muestran lo que haces y les facilitan a tus clientes comprar, reservar o escribirte.</p>
-<a class="button" href="#proyectos">Explorar diseños <span>↓</span></a></div><aside>Medellín, CO <span>Estudio digital &nbsp; / &nbsp; 2026</span></aside></section>
-<section id="proyectos"><small>01 &nbsp; / &nbsp; Conceptos de diseño</small><h2>Así podría verse<br>tu marca<span>.</span></h2>{{cards}}</section>
-<section id="servicios"><small>02 &nbsp; / &nbsp; Servicios</small><h2>¿Qué necesitas<span>?</span></h2>
-<div class="grid"><div><h3>Landing page</h3><p>Para lanzar un producto o captar solicitudes desde una campaña. Incluye una página, formulario y enlace a WhatsApp.</p></div>
-<div><h3>Web corporativa</h3><p>Para presentar tu empresa. Organizamos tus servicios, casos de trabajo y canales de atención en secciones propias.</p></div>
-<div><h3>Tienda virtual</h3><p>Para vender en línea. Configuramos catálogo, carrito y opciones de pago según tu operación.</p></div></div></section>
-<section id="faq"><small>03 &nbsp; / &nbsp; Preguntas frecuentes</small><h2>Antes de empezar<span>.</span></h2>
-<details><summary>¿Cuánto cuesta una página?</summary><p>Depende del número de secciones, el contenido y las funciones que necesites. Cuéntanos tu idea para definir el alcance y el precio.</p></details>
-<details><summary>¿Cómo trabajamos?</summary><p>Primero acordamos objetivos y fechas. Revisas una propuesta visual y, después de aprobarla, desarrollamos el sitio y lo probamos en celular y computador antes de publicarlo.</p></details>
-<details><summary>¿Necesito tener dominio y alojamiento?</summary><p>Puedes usar los que ya tienes. Si empiezas de cero, te ayudamos a elegirlos y detallamos los costos de renovación en la propuesta.</p></details></section>
-<section id="contacto"><small>04 &nbsp; / &nbsp; Cotización</small><h2>Hablemos<span>.</span></h2>
-<form data-phone="{{phone}}" data-email="{{email}}">
-<label>¿Qué tipo de web buscas?<select name="service"><option>Landing page</option><option>Web corporativa</option><option>Tienda virtual</option><option>Necesito orientación</option></select></label>
-<label>Tu negocio<input name="brand" required maxlength="80" placeholder="Nombre de tu marca"></label>
-<label>¿Qué quieres que hagan tus clientes?<textarea name="goal" required maxlength="500" placeholder="Por ejemplo, reservar una cita desde el celular"></textarea></label>
-<button class="button">Preparar solicitud ↗</button><div id="result" hidden><textarea aria-label="Resumen de solicitud" readonly></textarea><a class="button" id="send" target="_blank" rel="noopener"></a><p role="status"></p></div></form></section></main>
-<footer><a class="logo" href="#inicio">HIRO</a><a href="#inicio">Volver arriba ↑</a></footer></body></html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030406">
+  <title>HIRO Studio — Diseño y desarrollo web en Medellín</title>
+  <meta name="description" content="Diseño y desarrollo de sitios web, tiendas virtuales y landing pages en Medellín. Prueba las demos de HIRO Studio y prepara tu cotización.">
+  <meta property="og:title" content="HIRO Studio · Diseño web con carácter">
+  <meta property="og:description" content="Explora tres experiencias interactivas y descubre qué tipo de página necesita tu negocio.">
+  <meta property="og:image" content="studio/hero.webp">
+  <meta property="og:image:alt" content="Escultura de vidrio azul de HIRO Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" href="studio/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="studio/fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="studio/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript><style>form, .gallery, #play-reel, .try, #menu-toggle{display:none!important}.cover{pointer-events:none}</style></noscript>
+  <link rel="stylesheet" href="studio/site.css">
+  <script src="studio/site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-mark" viewBox="0 0 42 28"><path fill="currentColor" stroke="none" d="M0 28 10 0h8L8 28zm12 0L22 0h8L20 28zm12 0L34 0h8L32 28z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path stroke-linecap="butt" stroke-width="3" d="M12 0v24M0 12h24M6 1.6l12 20.8M1.6 6l20.8 12m-15.8 4L18 1.6M1.6 18 22.4 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8.4" height="8.4" rx="1.6"/><rect x="13.6" y="2" width="8.4" height="8.4" rx="1.6"/><rect x="2" y="13.6" width="8.4" height="8.4" rx="1.6"/><rect x="13.6" y="13.6" width="8.4" height="8.4" rx="1.6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.4a9 9 0 0 1-9.2 8.9c-1.5 0-2.6-.3-3.7-.8L3 21l1.5-4.8A8.8 8.8 0 0 1 3 11.4a9 9 0 0 1 18 0Z"/><path stroke-width="2.4" d="M8 11.6h.01M12 11.6h.01M16 11.6h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.3c0-1 .8-1.5 1.7-.9l10.2 6.7c.8.5.8 1.3 0 1.8L9.2 19.6c-.9.6-1.7.1-1.7-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><path d="M2 12h20M4 6.3c4 2 12 2 16 0M4 17.7c4-2 12-2 16 0"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.6h.1M9 6.6h.1M6 13h7M6 16h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <a href="#contenido" class="skip">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#inicio" aria-label="HIRO Studio, inicio"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>HIRO</a>
+      <nav id="menu" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <div class="bar-actions">
+        <a class="btn light" href="#contacto"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Cotizar mi web</a>
+        <button id="menu-toggle" class="circle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <div class="reading-line"></div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Estudio digital independiente</p>
+          <h1 id="title">Diseño web<br>con <em>carácter.</em></h1>
+          <p class="lead">Creamos sitios web y tiendas en línea que convierten visitas en pedidos, reservas y conversaciones.</p>
+          <div class="actions">
+            <a class="btn primary" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Ver proyectos</a>
+            <button class="reel-link" id="play-reel" type="button" aria-haspopup="dialog">
+              <span class="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>Ver reel
+            </button>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="sculpture">
+            <img class="shown" src="studio/shape1.webp" width="1380" height="1380" fetchpriority="high" alt="">
+            <img data-src="studio/shape2.webp" width="1380" height="1380" alt="">
+            <img data-src="studio/hero.webp" width="1536" height="1024" alt="">
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div class="location"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Medellín, CO <time id="clock"></time></div>
+          <a class="mouse" href="#proyectos" aria-label="Explorar proyectos"><span></span></a>
+          <div class="gallery" role="group" aria-label="Galería de esculturas digitales">
+            <span id="current" aria-live="polite" aria-atomic="true"><span class="sr-only">Escultura </span><span>01</span><span class="sr-only"> de 3</span></span>
+            <span class="track"><span></span></span>
+            <span aria-hidden="true">03</span>
+            <button class="circle" type="button" aria-label="Escultura anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="circle" type="button" aria-label="Escultura siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="block wrap" aria-labelledby="work-title">
+      <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Proyectos</p>
+      <div class="section-top">
+        <h2 id="work-title">Diseños <em>en acción.</em></h2>
+        <p>Tres marcas de ejemplo. Prueba cada demo para ver cómo funcionaría tu página.</p>
+      </div>
+      <div class="projects">{{projects}}</div>
+    </section>
+
+    <section id="servicios" class="block separated" aria-labelledby="services-title">
+      <div class="wrap split">
+        <div class="split-title">
+          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Servicios</p>
+          <h2 id="services-title">¿Qué web<br><em>necesitas?</em></h2>
+          <p>Todos los diseños se adaptan a celular, tableta y computador.</p>
+        </div>
+        <div class="service-list">{{services}}</div>
+      </div>
+    </section>
+
+    <section id="faq" class="block wrap split" aria-labelledby="questions-title">
+      <div class="split-title">
+        <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Preguntas frecuentes</p>
+        <h2 id="questions-title">Antes de<br><em>empezar.</em></h2>
+      </div>
+      <div class="questions">{{faq}}</div>
+    </section>
+
+    <section id="contacto" class="block separated" aria-labelledby="contact-title">
+      <div class="wrap split">
+        <div class="split-title">
+          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Cotización</p>
+          <h2 id="contact-title">Hablemos de<br><em>tu idea.</em></h2>
+          <p>{{how}}</p>
+          <div class="direct">{{contact}}</div>
+        </div>
+        <noscript><p>Activa JavaScript para probar los diseños y preparar tu solicitud.</p></noscript>
+        <form id="quote" data-phone="{{phone}}" data-email="{{email}}">
+          <div class="field-pair">
+            <label>Tipo de página<span class="select"><select name="service">{{options}}<option selected>Necesito orientación</option></select></span></label>
+            <label>Tu negocio<input name="brand" autocomplete="organization" required maxlength="80" placeholder="Nombre de la marca"></label>
+          </div>
+          <fieldset>
+            <legend>¿Qué quieres incluir? <span>Opcional</span></legend>
+            <div class="features">
+              <label><input type="checkbox" name="feature" value="WhatsApp"><span>WhatsApp</span></label>
+              <label><input type="checkbox" name="feature" value="Reservas"><span>Reservas</span></label>
+              <label><input type="checkbox" name="feature" value="Catálogo"><span>Catálogo</span></label>
+              <label><input type="checkbox" name="feature" value="Pagos en línea"><span>Pagos en línea</span></label>
+              <label><input type="checkbox" name="feature" value="Portafolio"><span>Portafolio</span></label>
+            </div>
+          </fieldset>
+          <label>¿Qué buscas lograr?<textarea name="goal" rows="3" required maxlength="550" placeholder="Por ejemplo, que mis clientes puedan reservar una cita desde el celular."></textarea></label>
+          <div class="reference" hidden>Referencia elegida <b></b><button type="button" aria-label="Quitar referencia"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+          <button class="btn primary" type="submit">Preparar solicitud</button>
+          <div id="result" hidden>
+            <label>Tu solicitud<textarea aria-label="Resumen de la solicitud" rows="5" readonly></textarea></label>
+            <div class="actions">
+              <a id="share" class="btn primary" target="_blank" rel="noopener noreferrer"></a>
+              <button type="button" class="subtle" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
+            </div>
+            <p id="share-note"></p>
+            <span id="status" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="logo" href="#inicio" aria-label="HIRO Studio, inicio"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>HIRO</a>
+    <span>© HIRO Studio <span id="year">2026</span></span>
+    <a href="#inicio">Volver al inicio</a>
+  </footer>
+
+  <dialog id="reel" aria-label="Reel de HIRO Studio">
+    <div class="film"></div>
+    <button class="circle close" aria-label="Cerrar reel" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="playback">
+      <button class="circle" id="playback-toggle" aria-label="Pausar"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <input type="range" aria-label="Posición del reel" min="0" max="18000" value="0" step="50">
+      <span class="counter">0:00 / 0:18</span>
+    </div>
+  </dialog>
+  <dialog id="demo" aria-labelledby="demo-title">
+    <div class="demo-bar">
+      <span id="demo-title"></span>
+      <button class="circle close" type="button" aria-label="Cerrar demo" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="demo-screen"></div>
+    <div class="demo-footer">
+      <p>Concepto interactivo. No se realizan cobros ni reservas.</p>
+      <a class="btn primary" href="#contacto">Cotizar una web similar</a>
+    </div>
+  </dialog>
+</body>
+</html>
