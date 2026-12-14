@@ -3,6 +3,61 @@
 (() => {
   const host = document.querySelector('.art')
   const motion = document.querySelector('#motion')
+  const slot = document.createElement('div')
+  slot.className = 'art art-slot'
+  slot.setAttribute('aria-hidden', 'true')
+  host.before(slot)
+  document.body.append(host)
+  host.classList.add('world-art')
+  const worldControl = document.createElement('button')
+  worldControl.type = 'button'
+  worldControl.className = 'world-motion'
+  worldControl.hidden = true
+  document.body.append(worldControl)
+  worldControl.addEventListener('click', () => motion.click())
+  const chapters = [...document.querySelectorAll('main > section')]
+  const hero = chapters[0]
+  let flight = {x:0,y:0,size:1,opacity:1,turn:0,hero:true}
+  const clamp = n => Math.max(0, Math.min(1,n))
+  const mix = (a,b,t) => a+(b-a)*t
+  const ease = t => t*t*(3-2*t)
+  function route() {
+    const w=innerWidth,h=innerHeight, mobile=w<=740
+    const rect=slot.getBoundingClientRect()
+    const initial={x:rect.left+rect.width/2,y:rect.top+rect.height/2,size:mobile?Math.min(w*1.05,h*.70):rect.width,opacity:1,turn:0}
+    const y=scrollY, total=Math.max(1,document.documentElement.scrollHeight-h)
+    const exit=clamp((y-Math.max(0,hero.offsetHeight-h*1.1))/(h*.9))
+    const routes=[
+      [ .80,.46,.63,.58 ],
+      [ .24,.53,.54,.39 ],
+      [ .84,.47,.64,.52 ],
+      [ .72,.50,.61,.45 ],
+      [ .50,.48,.80,.39 ]
+    ]
+    const stops=chapters.map((el,i)=>({at:i===0?0:Math.max(0,el.getBoundingClientRect().top+y-h*.35),v:routes[Math.min(i,routes.length-1)]}))
+    let i=0
+    while(i<stops.length-2 && y>=stops[i+1].at)i++
+    const a=stops[i],b=stops[Math.min(i+1,stops.length-1)]
+    const t=ease(clamp((y-a.at)/Math.max(1,b.at-a.at)))
+    const v=a.v.map((n,k)=>mix(n,b.v[k],t))
+    const target={x:w*(mobile?.72:v[0]),y:h*(mobile?.62:v[1]),size:Math.min(w*(mobile?1.02:v[2]),h*(mobile?.69:.90),1050),opacity:mobile?.24:v[3],turn:y/total*Math.PI*4}
+    const f=ease(exit)
+    return {x:mix(initial.x,target.x,f),y:mix(initial.y,target.y,f),size:mix(initial.size,target.size,f),opacity:mix(1,target.opacity,f),turn:target.turn,hero:exit<.18}
+  }
+  function positionWorld() {
+    flight=route()
+    const {x,y,size,opacity,hero:inHero}=flight
+    host.style.setProperty('--world-x',x+'px')
+    host.style.setProperty('--world-y',y+'px')
+    host.style.setProperty('--world-size',size+'px')
+    host.style.setProperty('--world-opacity',String(paused&&!inHero?0:opacity))
+    host.classList.toggle('world-interactive',inHero)
+    host.tabIndex=inHero?0:-1
+    host.setAttribute('aria-hidden',String(!inHero))
+    worldControl.hidden=inHero
+    worldControl.textContent=paused?'Activar 3D':'Pausar 3D'
+    worldControl.setAttribute('aria-pressed',String(paused))
+  }
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const { sin, cos, min, max, abs, hypot } = Math
   const bytes = Uint8Array.from(atob(window.hiroMesh), c => c.charCodeAt(0))
@@ -252,8 +307,9 @@
   let last=0, elapsed=0, raf, visible=true, paused=media.matches
   let target=0, dragAngle=0, drag=null, x=0, y=0, tilt=0, lean=0
   function draw() {
-    const progress = paused ? 0 : max(0,min(1,scrollY/innerHeight))
-    const angle = dragAngle + tilt*.38 + progress*1.6
+    const progress = paused ? 0 : max(0,min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))
+    positionWorld()
+    const angle = dragAngle + tilt*.38 + (paused ? 0 : flight.turn)
     const t=elapsed
     paintMesh([
       matrix(.42+sin(.21*t)*.16+lean*.3, -.63+angle*.54, .51+t*.12+progress*.62),
@@ -286,7 +342,7 @@
     raf=requestAnimationFrame(tick)
   }
   function scale() {
-    const size=Math.round(min(1450,display.clientWidth*min(2,devicePixelRatio)))
+    const size=Math.round(min(1200,max(innerWidth<=740?innerWidth*1.05:innerWidth*.65,display.clientWidth)*min(1.6,devicePixelRatio)))
     if (size!==display.width) display.width=display.height=max(1,size)
     const rect=motes.getBoundingClientRect()
     motes.width=min(1800,max(800,Math.round(rect.width)))
@@ -309,7 +365,7 @@
   window.addEventListener('resize',scale)
   document.addEventListener('visibilitychange',request)
   document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',request))
-  document.querySelector('.hero').addEventListener('pointermove',e=>{
+  window.addEventListener('pointermove',e=>{
     if (!paused && e.pointerType==='mouse') {
       x=e.clientX/innerWidth-.6
       y=e.clientY/innerHeight-.48
@@ -331,12 +387,11 @@
     target+=e.key==='ArrowLeft'?-.36:.36
     if(paused){dragAngle=target;draw()}
   })
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting
-      request()
-    }).observe(host)
-  }
+  window.addEventListener('scroll', () => {
+    positionWorld()
+    request()
+  }, {passive:true})
+  positionWorld()
   scale()
   setPause(paused)
 })()
