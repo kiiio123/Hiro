@@ -7,9 +7,6 @@ const nav = $('#menu')
 const menuButton = $('#menu-toggle')
 const header = $('.site-header')
 const hero = $('.hero')
-const sculpture = $('.sculpture')
-const images = $$('img', sculpture)
-const covers = $$('.cover')
 const demo = $('#demo')
 const reel = $('#reel')
 const form = $('#quote')
@@ -60,51 +57,20 @@ updateTime()
 setInterval(updateTime, 1000)
 $('#year').textContent = new Date().getFullYear()
 
-let artIndex = 0
-async function switchArt(direction) {
-  artIndex = (artIndex + direction + images.length) % images.length
-  const next = images[artIndex]
-  if (!next.src) next.src = next.dataset.src
-  try {
-    await next.decode()
-  } catch {
-    if (!next.naturalWidth) return
-  }
-  if (images[artIndex] !== next) return
-  images.forEach(img => img.classList.toggle('shown', img === next))
-  $('#current span:nth-child(2)').textContent = String(artIndex + 1).padStart(2, '0')
-  $('.track').style.setProperty('--offset', artIndex * 100 + '%')
-}
-$$('.gallery button').forEach((button, i) => {
-  button.addEventListener('click', () => switchArt(i ? 1 : -1))
-})
-let touchStart
-$('.art').addEventListener('pointerdown', event => {
-  touchStart = [event.clientX, event.clientY]
-  event.currentTarget.setPointerCapture(event.pointerId)
-})
-$('.art').addEventListener('pointerup', event => {
-  if (!touchStart) return
-  const dx = event.clientX - touchStart[0]
-  const dy = event.clientY - touchStart[1]
-  if (Math.abs(dx) > Math.max(40, Math.abs(dy))) switchArt(dx < 0 ? 1 : -1)
-  touchStart = null
-})
-$('.art').addEventListener('pointercancel', () => { touchStart = null })
-
-const mobile = matchMedia('(max-width: 740px)')
+const stage = $('.stage')
+const moving = () => !document.documentElement.classList.contains('still') && !reduced.matches
 const sections = $$('main > section')
 const navLinks = $$('nav a')
+const panels = $$('.project')
 let activeSection
 let frame
-let mouseX = 0
-let mouseY = 0
+const clamp = x => Math.max(0,Math.min(1,x))
 function paint() {
   frame = null
   const y = Math.max(0, window.scrollY)
   const height = window.innerHeight
   const length = Math.max(1, document.documentElement.scrollHeight - height)
-  const current = sections.filter(el => el.getBoundingClientRect().top <= height * .33).pop()
+  const current = sections.filter(el => el.getBoundingClientRect().top <= height * .34).pop()
   if (activeSection !== current) {
     activeSection = current
     navLinks.forEach(link => {
@@ -113,44 +79,34 @@ function paint() {
     })
   }
   header.classList.toggle('scrolled', y > 24)
-  header.style.setProperty('--fraction', Math.min(y / length, 1))
-  if (reduced.matches) return
+  header.style.setProperty('--fraction', clamp(y / length))
   if (y < hero.offsetHeight + 100) {
-    const drift = Math.min(y / height, 1)
-    sculpture.style.setProperty('--mx', mouseX * 15 + 'px')
-    sculpture.style.setProperty('--my', mouseY * 12 + 'px')
-    sculpture.style.setProperty('--drift', drift * (mobile.matches ? 0 : Math.min(height * .12, 96)) + 'px')
-    sculpture.style.setProperty('--spin', (drift * (mobile.matches ? 16 : 31) + mouseX * 4) + 'deg')
+    const p = moving() ? clamp(y/height) : 0
+    stage.style.setProperty('--p', p)
   }
-  for (const cover of covers) {
-    const bounds = cover.getBoundingClientRect()
-    if (bounds.top < height && bounds.bottom > 0) {
-      const relative = (height - bounds.top) / (height + bounds.height)
-      cover.style.setProperty('--offset-y', (relative - .5) * 12 + '%')
-    }
+  for (const panel of panels) {
+    const box = panel.getBoundingClientRect()
+    if (box.top > height * 1.15 || box.bottom < -100) continue
+    const t = moving() ? clamp((height - box.top)/(height+box.height)) : .5
+    panel.style.setProperty('--reveal', clamp(t*2.62))
+    panel.style.setProperty('--travel', t-.5)
+  }
+  const bio = $('.profile')
+  const box = bio.getBoundingClientRect()
+  if (box.top < height && box.bottom > 0) {
+    const t = moving() ? clamp((height - box.top)/(height+box.height)) : .5
+    bio.style.setProperty('--reveal',clamp(t*2.38))
+    bio.style.setProperty('--travel', t-.5)
   }
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(paint)
 }
-hero.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || reduced.matches) return
-  mouseX = (event.clientX / innerWidth - .5) * 2
-  mouseY = (event.clientY / innerHeight - .5) * 2
-  schedule()
-})
-hero.addEventListener('pointerleave', () => {
-  mouseX = mouseY = 0
-  schedule()
-})
 window.addEventListener('scroll', schedule, { passive: true })
 window.addEventListener('resize', schedule)
+window.addEventListener('hiromotion', schedule)
 document.addEventListener('toggle', schedule, true)
-reduced.addEventListener('change', () => {
-  sculpture.removeAttribute('style')
-  covers.forEach(cover => cover.style.removeProperty('--offset-y'))
-  schedule()
-})
+reduced.addEventListener('change',schedule)
 if ('IntersectionObserver' in window && !reduced.matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -159,9 +115,30 @@ if ('IntersectionObserver' in window && !reduced.matches) {
       reveal.unobserve(entry.target)
     }
   }, { rootMargin: '0px 0px -6% 0px' })
-  $$('.project, .split-title, .section-top').forEach(section => reveal.observe(section))
+  $$('.split-title, .section-top').forEach(section => reveal.observe(section))
 }
-
+const languageButtons = $$('.langs button')
+for (const button of languageButtons) {
+  button.addEventListener('click', () => {
+    languageButtons.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button))
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button
+    })
+    $('#filename').textContent = button.dataset.file
+  })
+}
+function countBag() {
+  try {
+    const bag = JSON.parse(localStorage.getItem('hiro.shop.v1')) || {}
+    const count = ['web','data','systems'].reduce((sum, key) =>
+      sum + (Number.isInteger(bag[key]) && bag[key] > 0 && bag[key] <= 9 ? bag[key] : 0), 0)
+    $('#bag-count').hidden = !count
+    $('#bag-count').textContent = count
+  } catch {}
+}
+window.addEventListener('pageshow',countBag)
+window.addEventListener('storage',countBag)
+countBag()
 document.fonts.ready.then(schedule)
 paint()
 
@@ -181,7 +158,7 @@ const playback = $('#playback-toggle')
 const duration = Number(scrub.max)
 let playFrame, position = 0, playOrigin
 const shots = [
-  [0, 'hero', 'HIRO Studio', 'Diseño web<br>con carácter.', ''],
+  [0, 'valley', 'HIRO Studio', 'Santiago<br>Guerrero.', ''],
   [3000, 'project0', 'Web corporativa', 'Bruma', 'bruma'],
   [7000, 'project1', 'Tienda virtual', 'Origen', 'origen'],
   [11000, 'project2', 'Landing page', 'Cumbre', 'cumbre'],
@@ -440,15 +417,16 @@ form.addEventListener('submit', event => {
   const data = new FormData(form)
   const features = data.getAll('feature')
   summary.value = [
-    'Hola, HIRO. Quiero cotizar una página para ' + data.get('brand').trim().replace(/[.]+$/, '') + '.',
-    'Tipo de página: ' + data.get('service'),
+    'Hola, Santiago. Me gustaría cotizar un proyecto para ' + data.get('brand').trim().replace(/[.]+$/, '') + '.',
+    'Tipo de proyecto: ' + data.get('service'),
     !reference.hidden && 'Me gustó la demo de ' + $('b', reference).textContent + '.',
     features.length && 'Funciones: ' + features.join(', '),
     'Objetivo: ' + data.get('goal').trim()
   ].filter(Boolean).join('\n')
   const message = encodeURIComponent(summary.value)
-  share.href = !phone && email ? 'mailto:' + email + '?subject=Cotizaci%C3%B3n%20web&body=' + message :
+  share.href = !phone && email ? 'mailto:' + email + '?subject=Cotizaci%C3%B3n%20HIRO&body=' + message :
     'https://wa.me/' + phone + '?text=' + message
+  if (!phone && email) share.removeAttribute('target')
   share.textContent = phone ? 'Abrir WhatsApp' : email ? 'Abrir correo' : 'Compartir por WhatsApp'
   $('#share-note').textContent = phone || email ?
     'Confirma el envío en tu aplicación. También puedes editar los campos anteriores.' :

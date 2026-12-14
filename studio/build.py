@@ -1,6 +1,11 @@
 """Generate the static HIRO Studio page with Python 3.9+."""
 from html import escape
 from pathlib import Path
+import base64
+import json
+import subprocess
+import sys
+import tempfile
 import os
 import re
 
@@ -8,7 +13,7 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 OUTPUT = ROOT / "dist" if (ROOT / "dist" / "studio").exists() else ROOT
 PHONE = ""
-EMAIL = ""
+EMAIL = "santiagoguerrerogallego2@gmail.com"
 
 PROJECTS = [
     ("bruma", "Bruma", "Arquitectura", "Web corporativa", "Espacios para<br>habitar.", "Ver colección",
@@ -73,6 +78,39 @@ def service_row(index, data):
       </details>"""
 
 
+def samples():
+    data = json.loads((SOURCE / "languages.json").read_text(encoding="utf-8"))
+    buttons, cards = [], []
+    tokens = re.compile(r"""("[^"]*"|'[^']*'|\b(?:const|double|struct|function|public|record|return|string|number|from|import|for|in|bool|false|true|this|with|type|SELECT|FROM|AS|WHERE|GROUP|BY|ORDER|DESC)\b|\b\d+\b)""")
+    for i, item in enumerate(data):
+        label, path = escape(item["label"]), escape(item["file"])
+        buttons.append(f'<button type="button" aria-controls="lang-{i}" aria-pressed="{str(i==0).lower()}" data-file="{path}">{label}</button>')
+        code = []
+        for line in item["code"].splitlines():
+            spans = []
+            for index, word in enumerate(tokens.split(line)):
+                if index % 2:
+                    style = "value" if word[0] in "'\"" or word.isdigit() else "key"
+                    spans.append(f'<span class="{style}">{escape(word)}</span>')
+                else:
+                    spans.append(escape(word))
+            code.append('<span class="line">' + ''.join(spans) + '</span>')
+        hidden = ' hidden' if i else ''
+        cards.append(f'<div id="lang-{i}"{hidden}><pre><code>{"".join(code)}</code></pre><p>{escape(item["purpose"])}</p></div>')
+    return ''.join(buttons), ''.join(cards)
+
+
+def assemble_geometry():
+    with tempfile.TemporaryDirectory() as tmp:
+        compiler = os.getenv("CXX", "c++")
+        executable = str(Path(tmp) / "orrery")
+        model = Path(tmp) / "mesh.bin"
+        subprocess.run([compiler, "-std=c++17", "-O2", str(ROOT / "tools" / "orrery.cpp"), "-o", executable], check=True)
+        subprocess.run([executable, str(model)], check=True)
+        data = base64.b64encode(model.read_bytes()).decode("ascii")
+        (OUTPUT / "studio" / "geometry.js").write_text(f'window.hiroMesh="{data}"\n', encoding="ascii")
+
+
 def render(phone="", email=""):
     if phone and not re.fullmatch(r"[1-9][0-9]{7,14}", phone):
         raise ValueError("Use international phone digits without prefixes or spaces")
@@ -83,7 +121,10 @@ def render(phone="", email=""):
         contact.append(f'<a href="https://wa.me/{phone}" target="_blank" rel="noopener">WhatsApp +{phone}</a>')
     if email:
         contact.append(f'<a href="mailto:{email}">{escape(email)}</a>')
+    langs, snippets = samples()
     fields = {
+        "languages": langs,
+        "samples": snippets,
         "projects": "".join(project(i, item) for i, item in enumerate(PROJECTS)),
         "services": "".join(service_row(i, item) for i, item in enumerate(SERVICES)),
         "faq": "".join(f'<details><summary>{q}<i class="toggle"></i></summary><p>{a}</p></details>\n' for q, a in FAQ),
@@ -91,13 +132,73 @@ def render(phone="", email=""):
         "phone": phone,
         "email": escape(email),
         "contact": "".join(contact),
-        "how": "Revisa tu solicitud y confirma el envío en tu aplicación." if contact else
+        "how": "Cuéntame qué necesitas. Podrás revisar tu solicitud antes de enviármela." if contact else
                "Puedes copiar la solicitud o compartirla por WhatsApp con tu contacto de HIRO.",
     }
     template = (SOURCE / "template.html").read_text(encoding="utf-8")
     return re.sub(r"{{(\w+)}}", lambda match: fields[match[1]], template)
 
 
+PRODUCTS = [
+    ("web", "HIRO Web", 299900, "shape1", "Página de presentación",
+     ["Hasta cinco secciones", "Diseño para celular y computador", "Formulario de contacto"]),
+    ("data", "HIRO Data", 199900, "shape2", "Reporte en Excel",
+     ["Una plantilla para tus datos", "Cálculos con fórmulas", "Resumen de indicadores"]),
+    ("systems", "HIRO Systems", 499900, "hero", "Prototipo de sistema interno",
+     ["Un flujo de trabajo", "Registro de solicitudes", "Seguimiento por estado"]),
+]
+
+
+def render_shop(email=EMAIL):
+    if not email or not re.fullmatch(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", email):
+        raise ValueError("A valid shop email is required")
+    source = (SOURCE / "template.html").read_text(encoding="utf-8")
+    symbols = source[source.index('  <svg class="symbols"'):source.index('  <a href="#contenido"')]
+    cards, rows = [], []
+    for key, name, price, image, subtitle, features in PRODUCTS:
+        cop = f"${price:,}".replace(",", ".")
+        benefits = "".join(f"<li>{icon('check')}{escape(feature)}</li>" for feature in features)
+        name = escape(name)
+        cards.append(f"""
+      <article class="service-card {key}" id="{key}" data-price="{price}">
+        <div class="product-image"><img src="studio/{image}.webp" alt=""></div>
+        <div class="description">
+          <h2>{name}</h2>
+          <p>{escape(subtitle)}</p>
+          <ul>{benefits}</ul>
+          <div class="price"><small>Desde</small><strong>{cop}</strong> COP</div>
+          <button class="btn primary buy" aria-haspopup="dialog" aria-label="Agregar {name} al carrito">
+            {icon('bag')}<span>Agregar al carrito</span>
+          </button>
+        </div>
+      </article>""")
+        rows.append(f"""
+        <div class="cart-row" data-id="{key}" hidden>
+          <div><strong>{name}</strong><div class="unit">{cop} por unidad</div></div>
+          <div class="stepper">
+            <button data-minus aria-label="Restar una unidad de {name}">−</button><output aria-label="Cantidad de {name}"></output>
+            <button data-plus aria-label="Sumar una unidad de {name}">+</button>
+          </div>
+          <button data-remove aria-label="Quitar {name}">Quitar</button><b class="subtotal"></b>
+        </div>""")
+    fields = dict(email=escape(email), products="".join(cards), rows="".join(rows), symbols=symbols,
+                  back=icon("left"), next=icon("right"), bag=icon("bag"), copy=icon("copy"), close=icon("close"))
+    template = (SOURCE / "shop.html").read_text(encoding="utf-8")
+    return re.sub(r"{{(\w+)}}", lambda match: fields[match[1]], template)
+
+
+def compile_shop():
+    subprocess.run(["node", "--disable-warning=ExperimentalWarning", str(ROOT / "tools" / "compile.mjs"),
+                    str(SOURCE / "shop.ts"), str(OUTPUT / "studio" / "shop.js")], check=True)
+
+
 if __name__ == "__main__":
-    page = render(os.getenv("HIRO_PHONE", PHONE), os.getenv("HIRO_EMAIL", EMAIL))
+    if "--mesh" in sys.argv:
+        assemble_geometry()
+    if "--shop" in sys.argv:
+        compile_shop()
+    address = os.getenv("HIRO_EMAIL", EMAIL)
+    page = render(os.getenv("HIRO_PHONE", PHONE), address)
+    shop = render_shop(address)
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
+    (OUTPUT / "tienda.html").write_text(shop, encoding="utf-8")

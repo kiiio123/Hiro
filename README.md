@@ -1,31 +1,39 @@
 # HIRO Studio
 
-Sitio comercial de diseño y desarrollo web de HIRO Studio en Medellín. La rama `hiro-studio` mantiene este proyecto separado del portafolio KIO en `main`.
+Portafolio de Santiago Guerrero Gallego y tienda de servicios de HIRO Studio en Medellín. La rama `hiro-studio` mantiene el proyecto separado de KIO en `main`.
 
-## Edición
+## Probar el sitio
 
-- `studio/build.py` genera la página, valida los canales comerciales y contiene los textos de los proyectos, servicios y preguntas.
-- `studio/template.html` define las secciones, el formulario y los diálogos.
-- `studio/site.css` y `studio/site.js` controlan la presentación, las demos, el reel y la preparación de solicitudes.
-- `studio/fonts/` incluye las tipografías locales y sus licencias SIL OFL.
+Los archivos necesarios para navegar ya están generados. En GitHub, abre `index.html` o sirve la raíz con `python -m http.server 8000` y visita http://localhost:8000/. En la estructura que incluye `dist/`, sirve solo esa carpeta con `python -m http.server 8000 --directory dist`.
 
-En el repositorio de GitHub, los archivos estáticos están en la raíz y en `studio/`. En el proyecto de publicación privada se agrupan bajo `dist/`. El generador admite las dos estructuras. El sitio se puede alojar como HTML estático. Solo se necesita Python 3.9 o posterior para regenerarlo.
+- `index.html` contiene la portada, perfil, ejemplos de código, demos, servicios, preguntas y cotización.
+- `tienda.html` muestra el catálogo y permite preparar un pedido.
+- `studio/site.css`, `portfolio.css` y `shop.css` definen la presentación. Los archivos públicos de estilos, imágenes, tipografías y scripts se encuentran en `dist/studio/` cuando existe `dist/`.
+- `studio/site.js` controla el recorrido, el selector de lenguajes, las demos, el reel y la solicitud de cotización. Bruma, Origen y Cumbre son demostraciones ficticias.
+- `studio/scene.js` representa el modelo con WebGL y sombreadores GLSL. Puede proyectar la misma geometría en Canvas 2D si WebGL no está disponible. Arrastra la escultura o usa las flechas izquierda y derecha con el foco en la escena. Puedes pausar el movimiento y el sitio respeta la configuración de movimiento reducido.
+- Los archivos de `studio/fonts/` incluyen sus licencias SIL OFL.
+
+## Editar y generar
+
+Cambia las plantillas `studio/template.html` y `studio/shop.html`, los textos y precios en `studio/build.py` y los ejemplos en `studio/languages.json`. Los ejemplos ilustran lo que Santiago usa o estudia. El ejemplo de C# es una práctica sobre solicitudes.
+
+Regenera el HTML con Python 3.9 o posterior.
 
 ```sh
 python studio/build.py
-python -m unittest discover -s tests -p "test_studio.py"
+python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-Para probarlo en GitHub tras descargar la rama, abre `index.html` o ejecuta `python -m http.server 8000` en la raíz y visita http://localhost:8000/. En la estructura con `dist/`, sirve únicamente esa carpeta.
+Después de cambiar el modelo en `tools/orrery.cpp`, añade `--mesh` para compilarlo con C++17 y generar `geometry.js`. Puedes indicar el compilador mediante `CXX`. Tras editar `studio/shop.ts`, añade `--shop` para generar `shop.js` mediante Node.js 24. El generador transforma TypeScript en JavaScript sin comprobar tipos. Para reconstruir todo de una vez, ejecuta lo siguiente.
 
-## Solicitudes de cotización
+```sh
+python studio/build.py --mesh --shop
+```
 
-Configura `PHONE` o `EMAIL` en el generador, o define las variables de entorno `HIRO_PHONE` y `HIRO_EMAIL`, y vuelve a generar la página. Usa solo datos comerciales que puedan mostrarse en la web. El teléfono debe incluir el indicativo internacional y solo dígitos. Si configuras ambos, el formulario abre WhatsApp y también muestra el enlace al correo.
+## Pedidos y cotizaciones
 
-Sin un destinatario configurado, el visitante puede copiar el resumen o elegir a quién compartirlo en WhatsApp. No se guardan datos del formulario en un servidor ni se envían mensajes automáticamente.
+El catálogo usa precios iniciales en COP. `HIRO_EMAIL` permite sustituir el correo configurado en `studio/build.py`. La tienda necesita un destinatario válido. `HIRO_PHONE` permite usar WhatsApp para el formulario de cotización con indicativo internacional y solo dígitos. El sitio muestra los datos de contacto en la página.
 
-## Demostraciones
+El carrito guarda en almacenamiento local las cantidades por servicio, entre una y nueve unidades de cada uno. Calcula el valor desde los precios del catálogo. Los campos del pedido se usan solo para preparar el resumen en el navegador. El cliente puede copiarlo o abrir el correo y confirmar el envío desde su aplicación. No hay cobros automáticos, registro de pedidos en servidor ni pasarela de pago.
 
-Bruma, Origen y Cumbre son conceptos ficticios. Las cantidades, fechas y valores de ejemplo se calculan en el navegador. Cerrar la demo elimina su selección, salvo la referencia que el visitante decida llevar a la cotización.
-
-Antes de publicar cambios, comprueba la navegación móvil, el modo de movimiento reducido, las tres demos, el reel, la solicitud y el destino del enlace de contacto.
+Al revisar una versión, prueba el giro y la pausa, el menú móvil, los seis lenguajes, las demos, el reel, la persistencia del carrito, los valores y los destinatarios de ambos formularios. Puedes inspeccionar los enlaces generados sin enviar mensajes.

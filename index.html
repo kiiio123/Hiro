@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030406">
-  <title>HIRO Studio — Diseño y desarrollo web en Medellín</title>
+  <title>Santiago Guerrero · HIRO Studio — Desarrollo web en Medellín</title>
   <meta name="description" content="Diseño y desarrollo de sitios web, tiendas virtuales y landing pages en Medellín. Prueba las demos de HIRO Studio y prepara tu cotización.">
-  <meta property="og:title" content="HIRO Studio · Diseño web con carácter">
+  <meta property="og:title" content="Santiago Guerrero · HIRO Studio">
   <meta property="og:description" content="Explora tres experiencias interactivas y descubre qué tipo de página necesita tu negocio.">
-  <meta property="og:image" content="studio/hero.webp">
-  <meta property="og:image:alt" content="Escultura de vidrio azul de HIRO Studio">
+  <meta property="og:image" content="studio/valley.webp">
+  <meta property="og:image:alt" content="Valle entre montañas azules de HIRO Studio">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <link rel="icon" href="studio/mark.svg" type="image/svg+xml">
   <link rel="preload" href="studio/fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="studio/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <noscript><style>form, .gallery, #play-reel, .try, #menu-toggle{display:none!important}.cover{pointer-events:none}</style></noscript>
+  <noscript><style>form, #motion, #play-reel, .langs, .try, #menu-toggle{display:none!important}.cover{pointer-events:none}</style></noscript>
   <link rel="stylesheet" href="studio/site.css">
+  <link rel="stylesheet" href="studio/portfolio.css">
+  <script src="studio/geometry.js" defer></script>
+  <script src="studio/scene.js" defer></script>
   <script src="studio/site.js" defer></script>
 </head>
 <body>
@@ -45,12 +48,13 @@
       <a class="logo" href="#inicio" aria-label="HIRO Studio, inicio"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>HIRO</a>
       <nav id="menu" aria-label="Principal">
         <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#servicios">Servicios</a>
-        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
       </nav>
       <div class="bar-actions">
-        <a class="btn light" href="#contacto"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Cotizar mi web</a>
+        <a class="btn light shop-link" href="tienda.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Tienda<span id="bag-count" hidden></span></a>
         <button id="menu-toggle" class="circle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -59,11 +63,15 @@
 
   <main id="contenido">
     <section class="hero" id="inicio" aria-labelledby="title">
-      <div class="wrap hero-inner">
+      <div class="stage">
+       <div class="sky" aria-hidden="true"><img src="studio/valley.webp" alt="" fetchpriority="high" width="1817" height="866"></div>
+       <div class="atmosphere" aria-hidden="true"></div>
+       <canvas id="motes" aria-hidden="true"></canvas>
+       <div class="wrap hero-inner">
         <div class="intro">
-          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Estudio digital independiente</p>
-          <h1 id="title">Diseño web<br>con <em>carácter.</em></h1>
-          <p class="lead">Creamos sitios web y tiendas en línea que convierten visitas en pedidos, reservas y conversaciones.</p>
+          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Desarrollador full stack</p>
+          <h1 id="title">Santiago<br><em>Guerrero.</em></h1>
+          <p class="lead">Desde Medellín, diseño sitios web, tiendas en línea y herramientas para el día a día de tu negocio.</p>
           <div class="actions">
             <a class="btn primary" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Ver proyectos</a>
             <button class="reel-link" id="play-reel" type="button" aria-haspopup="dialog">
@@ -71,32 +79,53 @@
             </button>
           </div>
         </div>
-        <div class="art" aria-hidden="true">
-          <div class="sculpture">
-            <img class="shown" src="studio/shape1.webp" width="1380" height="1380" fetchpriority="high" alt="">
-            <img data-src="studio/shape2.webp" width="1380" height="1380" alt="">
-            <img data-src="studio/hero.webp" width="1536" height="1024" alt="">
-          </div>
+        <div class="art" tabindex="0" role="group" aria-label="Escultura 3D. Arrastra o usa las teclas izquierda y derecha para girar.">
+          <div class="aura" aria-hidden="true"></div>
+          <img class="backup" src="studio/shape1.webp" alt="" loading="lazy">
+          <canvas aria-hidden="true"></canvas>
+          <div class="flare" aria-hidden="true"></div>
         </div>
         <div class="hero-foot">
           <div class="location"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Medellín, CO <time id="clock"></time></div>
-          <a class="mouse" href="#proyectos" aria-label="Explorar proyectos"><span></span></a>
-          <div class="gallery" role="group" aria-label="Galería de esculturas digitales">
-            <span id="current" aria-live="polite" aria-atomic="true"><span class="sr-only">Escultura </span><span>01</span><span class="sr-only"> de 3</span></span>
-            <span class="track"><span></span></span>
-            <span aria-hidden="true">03</span>
-            <button class="circle" type="button" aria-label="Escultura anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-            <button class="circle" type="button" aria-label="Escultura siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          <a class="mouse" href="#sobre-mi" aria-label="Conocer a Santiago"><span></span></a>
+          <button type="button" id="motion"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar movimiento</span></button>
+        </div>
+       </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="block biography" aria-labelledby="bio-title">
+      <div class="wrap profile">
+        <div class="story">
+          <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Sobre mí</p>
+          <h2 id="bio-title">Detrás de <em>HIRO.</em></h2>
+          <p>Soy <strong>Santiago Guerrero Gallego</strong>, desarrollador de Medellín, Colombia. Antes de crear HIRO hice piezas gráficas, edité videos y administré una página web.</p>
+          <p>En operaciones bancarias aprendí lo que cuesta buscar un dato en varios sistemas. Ahora aplico esa experiencia para automatizar tareas y crear herramientas como mi gestor de solicitudes.</p>
+          <p>Hoy combino diseño, programación y análisis de datos. En HIRO trabajo en cada etapa, desde el primer boceto hasta las pruebas en celular y la publicación.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contacto">Hablemos</a>
+            <a class="github" href="https://github.com/kiiio123" rel="noopener" target="_blank">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a>
           </div>
+        </div>
+        <div class="stack">
+          <h3>Lenguajes que uso y estudio</h3>
+          <div class="langs" role="group" aria-label="Elegir lenguaje"><button type="button" aria-controls="lang-0" aria-pressed="true" data-file="hiro.js">JavaScript</button><button type="button" aria-controls="lang-1" aria-pressed="false" data-file="tienda.ts">TypeScript</button><button type="button" aria-controls="lang-2" aria-pressed="false" data-file="report.py">Python</button><button type="button" aria-controls="lang-3" aria-pressed="false" data-file="tickets.sql">SQL</button><button type="button" aria-controls="lang-4" aria-pressed="false" data-file="orrery.cpp">C++</button><button type="button" aria-controls="lang-5" aria-pressed="false" data-file="Ticket.cs">C#</button></div>
+          <div class="editor">
+            <div class="file-bar"><span aria-hidden="true"></span><span id="filename">hiro.js</span><span class="syntax" aria-hidden="true">{ }</span></div>
+            <div id="code-samples" aria-live="polite"><div id="lang-0"><pre><code><span class="line"><span class="key">const</span> menu = document.querySelector(<span class="value">&quot;nav&quot;</span>);</span><span class="line"><span class="key">const</span> toggle = document.querySelector(<span class="value">&quot;#menu-toggle&quot;</span>);</span><span class="line"></span><span class="line">toggle.addEventListener(<span class="value">&quot;click&quot;</span>, () =&gt; {</span><span class="line">  <span class="key">const</span> open = menu.hidden;</span><span class="line">  menu.hidden = !open;</span><span class="line">  toggle.setAttribute(<span class="value">&quot;aria-expanded&quot;</span>, String(open));</span><span class="line">});</span></code></pre><p>Interacción en el navegador</p></div><div id="lang-1" hidden><pre><code><span class="line"><span class="key">type</span> Line = {</span><span class="line">  price: <span class="key">number</span>;</span><span class="line">  quantity: <span class="key">number</span>;</span><span class="line">};</span><span class="line"></span><span class="line"><span class="key">function</span> subtotal(lines: Line[]): <span class="key">number</span> {</span><span class="line">  <span class="key">return</span> lines.reduce((sum, item) =&gt;</span><span class="line">    sum + item.price * item.quantity, <span class="value">0</span>);</span><span class="line">}</span></code></pre><p>Tipos y totales del carrito</p></div><div id="lang-2" hidden><pre><code><span class="line"><span class="key">from</span> collections <span class="key">import</span> Counter</span><span class="line"></span><span class="line">tickets = [<span class="value">&quot;abierto&quot;</span>, <span class="value">&quot;cerrado&quot;</span>, <span class="value">&quot;abierto&quot;</span>]</span><span class="line">summary = Counter(tickets)</span><span class="line"></span><span class="line"><span class="key">for</span> status, count <span class="key">in</span> summary.items():</span><span class="line">    print(f<span class="value">&quot;{status} · {count}&quot;</span>)</span></code></pre><p>Automatización de reportes</p></div><div id="lang-3" hidden><pre><code><span class="line"><span class="key">SELECT</span></span><span class="line">  assigned_to,</span><span class="line">  COUNT(*) <span class="key">AS</span> pending</span><span class="line"><span class="key">FROM</span> tickets</span><span class="line"><span class="key">WHERE</span> status = <span class="value">&#x27;open&#x27;</span></span><span class="line"><span class="key">GROUP</span> <span class="key">BY</span> assigned_to</span><span class="line"><span class="key">ORDER</span> <span class="key">BY</span> pending <span class="key">DESC</span>;</span></code></pre><p>Consultas e indicadores</p></div><div id="lang-4" hidden><pre><code><span class="line">#include &lt;cmath&gt;</span><span class="line"></span><span class="line"><span class="key">struct</span> Point { <span class="key">double</span> x, y, z; };</span><span class="line"></span><span class="line">Point polar(<span class="key">double</span> r, <span class="key">double</span> angle, <span class="key">double</span> z) {</span><span class="line">    <span class="key">return</span> {r * std::cos(angle),</span><span class="line">            r * std::sin(angle), z};</span><span class="line">}</span></code></pre><p>Geometría de la portada 3D</p></div><div id="lang-5" hidden><pre><code><span class="line"><span class="key">public</span> <span class="key">record</span> Ticket(</span><span class="line">    <span class="key">string</span> Id,</span><span class="line">    <span class="key">string</span> AssignedTo,</span><span class="line">    <span class="key">bool</span> Closed = <span class="key">false</span></span><span class="line">) {</span><span class="line">    <span class="key">public</span> Ticket Close() =&gt;</span><span class="line">        <span class="key">this</span> <span class="key">with</span> { Closed = <span class="key">true</span> };</span><span class="line">}</span></code></pre><p>Práctica de lógica de negocio</p></div></div>
+          </div>
+          <p class="other-stack">También trabajo con HTML, CSS, Excel, Power BI y Git.</p>
         </div>
       </div>
     </section>
 
-    <section id="proyectos" class="block wrap" aria-labelledby="work-title">
-      <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Proyectos</p>
+    <section id="proyectos" class="block work" aria-labelledby="work-title">
+      <div class="wrap work-title"><p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Proyectos</p>
       <div class="section-top">
         <h2 id="work-title">Diseños <em>en acción.</em></h2>
         <p>Tres marcas de ejemplo. Prueba cada demo para ver cómo funcionaría tu página.</p>
+      </div>
       </div>
       <div class="projects">
       <article class="project bruma">
@@ -149,6 +178,8 @@
           <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Servicios</p>
           <h2 id="services-title">¿Qué web<br><em>necesitas?</em></h2>
           <p>Todos los diseños se adaptan a celular, tableta y computador.</p>
+          <p>En la tienda también puedes encargar reportes en Excel y prototipos de sistemas internos.</p>
+          <a class="btn primary" href="tienda.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Ver tienda y precios</a>
         </div>
         <div class="service-list">
       <details name="service" open>
@@ -193,13 +224,13 @@
         <div class="split-title">
           <p class="label"><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg>Cotización</p>
           <h2 id="contact-title">Hablemos de<br><em>tu idea.</em></h2>
-          <p>Puedes copiar la solicitud o compartirla por WhatsApp con tu contacto de HIRO.</p>
-          <div class="direct"></div>
+          <p>Cuéntame qué necesitas. Podrás revisar tu solicitud antes de enviármela.</p>
+          <div class="direct"><a href="mailto:santiagoguerrerogallego2@gmail.com">santiagoguerrerogallego2@gmail.com</a></div>
         </div>
         <noscript><p>Activa JavaScript para probar los diseños y preparar tu solicitud.</p></noscript>
-        <form id="quote" data-phone="" data-email="">
+        <form id="quote" data-phone="" data-email="santiagoguerrerogallego2@gmail.com">
           <div class="field-pair">
-            <label>Tipo de página<span class="select"><select name="service"><option>Landing page</option><option>Web corporativa</option><option>Tienda virtual</option><option selected>Necesito orientación</option></select></span></label>
+            <label>Tipo de proyecto<span class="select"><select name="service"><option>Landing page</option><option>Web corporativa</option><option>Tienda virtual</option><option>Reporte de datos</option><option>Sistema interno</option><option selected>Necesito orientación</option></select></span></label>
             <label>Tu negocio<input name="brand" autocomplete="organization" required maxlength="80" placeholder="Nombre de la marca"></label>
           </div>
           <fieldset>
@@ -230,6 +261,7 @@
   </main>
   <footer class="wrap">
     <a class="logo" href="#inicio" aria-label="HIRO Studio, inicio"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>HIRO</a>
+    <a href="tienda.html">Tienda</a>
     <span>© HIRO Studio <span id="year">2026</span></span>
     <a href="#inicio">Volver al inicio</a>
   </footer>
