@@ -15,13 +15,13 @@
     "label": "Python",
     "file": "report.py",
     "purpose": "Automatización de reportes",
-    "code": "from collections import Counter\n\ntickets = [\"abierto\", \"cerrado\", \"abierto\"]\nsummary = Counter(tickets)\n\nfor status, count in summary.items():\n    print(f\"{status} · {count}\")"
+    "code": "from collections import Counter\n\nproducts = [\"ropa\", \"accesorios\", \"ropa\"]\nsummary = Counter(products)\n\nfor category, count in summary.items():\n    print(f\"{category} · {count}\")"
   },
   {
     "label": "SQL",
-    "file": "tickets.sql",
+    "file": "products.sql",
     "purpose": "Consultas e indicadores",
-    "code": "SELECT\n  assigned_to,\n  COUNT(*) AS pending\nFROM tickets\nWHERE status = 'open'\nGROUP BY assigned_to\nORDER BY pending DESC;"
+    "code": "SELECT\n  category,\n  COUNT(*) AS total\nFROM products\nWHERE status = 'available'\nGROUP BY category\nORDER BY total DESC;"
   },
   {
     "label": "C++",
@@ -31,8 +31,8 @@
   },
   {
     "label": "C#",
-    "file": "Ticket.cs",
+    "file": "Product.cs",
     "purpose": "Práctica de lógica de negocio",
-    "code": "public record Ticket(\n    string Id,\n    string AssignedTo,\n    bool Closed = false\n) {\n    public Ticket Close() =>\n        this with { Closed = true };\n}"
+    "code": "public record Product(\n    string Id,\n    string Name,\n    bool Archived = false\n) {\n    public Product Archive() =>\n        this with { Archived = true };\n}"
   }
 ]
