@@ -15,7 +15,7 @@ Los archivos necesarios para navegar ya están generados. En GitHub, abre `index
 
 ## Editar y generar
 
-Cambia las plantillas `studio/template.html` y `studio/shop.html`, los textos y precios en `studio/build.py` y los ejemplos en `studio/languages.json`. Los ejemplos ilustran lo que Santiago usa o estudia. El ejemplo de C# es una práctica sobre solicitudes.
+Cambia las plantillas `studio/template.html` y `studio/shop.html`, los textos y precios en `studio/build.py` y los ejemplos en `studio/languages.json`. Los ejemplos ilustran lo que Santiago usa o estudia. El ejemplo de C# es una práctica de modelado de productos.
 
 Regenera el HTML con Python 3.9 o posterior.
 
